@@ -5,8 +5,8 @@
   --gold-light: #F1D98A;
   --panel: #171717;
   --line: #2E2B25;
-  --text: #F3EDE2;
-  --muted: #B9AD97;
+  --text: #F5F5F5;
+  --muted: #E0D8C3;
 }
 
 #MainMenu, footer { visibility: hidden; }
@@ -168,7 +168,7 @@ button[kind="primary"]:hover, button[data-testid="stBaseButton-primary"]:hover {
 }
 .st-key-booking_card div[data-baseweb="input"],
 .st-key-booking_card div[data-baseweb="select"] > div {
-  background: #0F0F0F !important; border: 1px solid rgba(212, 175, 55, .28) !important;
+  background: #16161A !important; border: 1px solid #3A321D !important;
   border-radius: 12px !important; min-height: 46px; transition: border-color .2s ease, box-shadow .2s ease;
 }
 .st-key-booking_card div[data-baseweb="base-input"] { background: transparent !important; border: 0 !important; }
@@ -179,7 +179,7 @@ button[kind="primary"]:hover, button[data-testid="stBaseButton-primary"]:hover {
   border-color: var(--gold) !important; box-shadow: 0 0 0 3px rgba(212, 175, 55, .16) !important;
 }
 .st-key-booking_card input { color: var(--text) !important; font-size: .95rem; }
-.st-key-booking_card input::placeholder { color: #7D745F; }
+.st-key-booking_card input::placeholder { color: #9A927C; }
 .st-key-booking_card [data-testid="stCaptionContainer"] { color: #B8A77E; text-align: center; letter-spacing: .04em; }
 .st-key-booking_card button[kind="primary"], .st-key-booking_card button[data-testid="stBaseButton-primary"] {
   letter-spacing: .08em; text-transform: uppercase; font-size: .85rem; padding: .85rem 1rem;
@@ -218,6 +218,70 @@ button[kind="primary"]:hover, button[data-testid="stBaseButton-primary"]:hover {
   background: transparent; border: 1px solid var(--gold);
 }
 [data-testid="stLinkButton"] a[kind="secondary"] *, [data-testid="stLinkButton"] a[data-testid="stBaseLinkButton-secondary"] * { color: var(--gold-light) !important; }
+
+/* ===== FULL DARK ENFORCEMENT (stays dark even if Streamlit / the browser is in Light Mode) ===== */
+:root, html, body { color-scheme: dark; }
+html, body, .stApp, [data-testid="stApp"], [data-testid="stAppViewContainer"], [data-testid="stMain"],
+[data-testid="stMainBlockContainer"], [data-testid="stHeader"], [data-testid="stToolbar"], section.main {
+  background: #0B0B0D !important; color: #F5F5F5;
+}
+[data-testid="stSidebar"], [data-testid="stSidebar"] > div { background: #101012 !important; }
+[data-testid="stHeader"] button, [data-testid="stHeader"] svg, [data-testid="stExpandSidebarButton"],
+[data-testid="stSidebarCollapsedControl"] button { color: #D4AF37 !important; }
+
+/* headings: bold metallic gold */
+[data-testid="stMarkdownContainer"] h1, [data-testid="stMarkdownContainer"] h2, [data-testid="stMarkdownContainer"] h3,
+[data-testid="stMarkdownContainer"] h4, [data-testid="stMarkdownContainer"] h5, [data-testid="stHeading"] *,
+.sec-title, .svc h4, .card h4, .cc-title { color: #E5C158 !important; font-weight: 700; }
+
+/* body text, captions, labels: crisp off-white / warm cream */
+[data-testid="stMarkdownContainer"] p, [data-testid="stMarkdownContainer"] li, [data-testid="stHtml"] p,
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] *, [data-testid="stText"] { color: #E0D8C3 !important; }
+.about-text p, .tagline { color: #F5F5F5 !important; }
+[data-testid="stMarkdownContainer"] a { color: #E5C158 !important; }
+[data-testid="stWidgetLabel"], [data-testid="stWidgetLabel"] * { color: #E0D8C3 !important; font-weight: 600; }
+
+/* inputs, selectbox, date picker: charcoal + subtle gold border + bright text */
+div[data-baseweb="input"], div[data-baseweb="select"] > div, div[data-baseweb="textarea"] {
+  background: #16161A !important; border: 1px solid #3A321D !important; border-radius: 12px !important;
+}
+div[data-baseweb="base-input"] { background: transparent !important; border: 0 !important; }
+div[data-baseweb="input"]:focus-within, div[data-baseweb="select"] > div:focus-within { border-color: #D4AF37 !important; }
+input, textarea, div[data-baseweb="select"] * { color: #F5F5F5 !important; -webkit-text-fill-color: #F5F5F5; caret-color: #D4AF37; }
+input::placeholder, textarea::placeholder { color: #9A927C !important; -webkit-text-fill-color: #9A927C; opacity: 1; }
+div[data-baseweb="select"] svg { fill: #D4AF37 !important; color: #D4AF37 !important; }
+
+/* dropdown list + calendar popup */
+div[data-baseweb="popover"] > div, div[data-baseweb="popover"] ul, [data-baseweb="menu"],
+div[data-baseweb="calendar"], div[data-baseweb="calendar"] > div { background: #16161A !important; }
+div[data-baseweb="popover"] li, div[data-baseweb="popover"] [role="option"], [data-baseweb="menu"] *,
+div[data-baseweb="calendar"] * { color: #F5F5F5 !important; }
+div[data-baseweb="popover"] li:hover, div[data-baseweb="popover"] [aria-selected="true"] { background: #2A2412 !important; }
+div[data-baseweb="calendar"] [aria-selected="true"], div[data-baseweb="calendar"] [aria-selected="true"] * {
+  background: #D4AF37 !important; color: #111 !important;
+}
+div[data-baseweb="calendar"] [aria-disabled="true"] * { color: #6B6556 !important; }
+
+/* buttons: primary = gold, secondary / link buttons = dark with gold border + bright gold text */
+button[kind="primary"] p, button[data-testid^="stBaseButton-primary"] p { color: #111 !important; }
+button[kind="secondary"], button[kind="secondaryFormSubmit"], button[data-testid^="stBaseButton-secondary"],
+[data-testid="stDownloadButton"] button { background: #16161A !important; border: 1px solid #D4AF37 !important; }
+button[kind="secondary"] *, button[kind="secondaryFormSubmit"] *, button[data-testid^="stBaseButton-secondary"] *,
+[data-testid="stDownloadButton"] button * { color: #F1D98A !important; }
+[data-testid="stLinkButton"] a { background: #16161A !important; border: 1px solid #D4AF37 !important; }
+[data-testid="stLinkButton"] a * { color: #F1D98A !important; }
+[data-testid="stLinkButton"] a[kind="primary"], [data-testid="stLinkButton"] a[data-testid="stBaseLinkButton-primary"] {
+  background: linear-gradient(135deg, #D4AF37, #B8912A) !important; border: 0 !important;
+}
+[data-testid="stLinkButton"] a[kind="primary"] *, [data-testid="stLinkButton"] a[data-testid="stBaseLinkButton-primary"] * { color: #111 !important; }
+
+/* tabs + dashboard metrics */
+[data-baseweb="tab"] p { color: #E0D8C3 !important; }
+[data-baseweb="tab"][aria-selected="true"] p { color: #E5C158 !important; font-weight: 700; }
+[data-baseweb="tab-highlight"] { background: #D4AF37 !important; }
+[data-baseweb="tab-border"] { background: #2A2418 !important; }
+[data-testid="stMetricLabel"] *, [data-testid="stMetricLabel"] { color: #E0D8C3 !important; }
+[data-testid="stMetricValue"], [data-testid="stMetricValue"] * { color: #E5C158 !important; }
 
 /* ---------- Mobile ---------- */
 @media (max-width: 640px) {
