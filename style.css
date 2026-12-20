@@ -336,3 +336,30 @@ div[data-baseweb="popover"] li:hover, [role="option"]:hover, [role="option"][ari
 .stAppDeployButton {
     display: none !important;
 }
+footer {
+    display: none !important;
+}
+
+.block-container {
+    padding-top: 1.5rem !important;
+    padding-bottom: 2rem !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+}
+
+.stButton > button {
+    width: 100% !important;
+    border-radius: 12px !important;
+    padding: 0.75rem 1rem !important;
+    font-weight: 600 !important;
+    transition: transform 0.1s ease-in-out;
+}
+
+.stButton > button:active {
+    transform: scale(0.98);
+}
+
+body {
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: contain;
+}
