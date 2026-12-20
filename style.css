@@ -329,3 +329,10 @@ div[data-baseweb="popover"] li:hover, [role="option"]:hover, [role="option"][ari
   .sec-title { font-size: 1.5rem; }
   .svc { min-height: 0; }
 }
+[data-testid="stToolbar"] {
+    display: none !important;
+}
+
+.stAppDeployButton {
+    display: none !important;
+}
