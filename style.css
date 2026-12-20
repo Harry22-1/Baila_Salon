@@ -283,6 +283,39 @@ button[kind="secondary"] *, button[kind="secondaryFormSubmit"] *, button[data-te
 [data-testid="stMetricLabel"] *, [data-testid="stMetricLabel"] { color: #E0D8C3 !important; }
 [data-testid="stMetricValue"], [data-testid="stMetricValue"] * { color: #E5C158 !important; }
 
+/* ===== FORM INPUT FIX: dark boxes + visible text (text, select, date, textarea) ===== */
+/* outer boxes: charcoal + subtle gold border */
+.stApp div[data-baseweb="input"], .stApp div[data-baseweb="textarea"], .stApp div[data-baseweb="select"] > div {
+  background-color: #16161A !important; border: 1px solid #3A321D !important; border-radius: 12px !important;
+}
+/* inner wrappers + the real <input>/<textarea> elements (these were still white): same dark, no extra border */
+.stApp div[data-baseweb="base-input"], .stApp input, .stApp textarea, .stApp div[data-baseweb="select"] input {
+  background-color: #16161A !important; border: 0 !important; box-shadow: none !important;
+}
+/* typed text, selected option, date value: crisp white, gold cursor */
+.stApp input, .stApp textarea, .stApp div[data-baseweb="select"] * {
+  color: #F5F5F5 !important; -webkit-text-fill-color: #F5F5F5 !important; caret-color: #E5C158 !important; opacity: 1;
+}
+.stApp input::placeholder, .stApp textarea::placeholder {
+  color: #8E8E93 !important; -webkit-text-fill-color: #8E8E93 !important; opacity: 1 !important;
+}
+.stApp input:-webkit-autofill { -webkit-box-shadow: 0 0 0 1000px #16161A inset !important; -webkit-text-fill-color: #F5F5F5 !important; }
+.stApp div[data-baseweb="input"]:focus-within, .stApp div[data-baseweb="textarea"]:focus-within,
+.stApp div[data-baseweb="select"] > div:focus-within { border-color: #D4AF37 !important; }
+.stApp div[data-baseweb="select"] svg { fill: #D4AF37 !important; color: #D4AF37 !important; }
+
+/* dropdown popup list (service names, time slots): dark, white text, gold hover */
+div[data-baseweb="popover"], div[data-baseweb="popover"] > div, div[data-baseweb="popover"] ul,
+div[data-baseweb="popover"] div[data-baseweb="menu"], [role="listbox"] { background-color: #16161A !important; }
+div[data-baseweb="popover"] li, [role="option"] {
+  background-color: #16161A !important; color: #F5F5F5 !important; -webkit-text-fill-color: #F5F5F5 !important;
+}
+[role="option"] * { color: inherit !important; -webkit-text-fill-color: inherit !important; background: transparent !important; }
+div[data-baseweb="popover"] li:hover, [role="option"]:hover, [role="option"][aria-selected="true"] {
+  background-color: #2A2412 !important; color: #E5C158 !important; -webkit-text-fill-color: #E5C158 !important;
+  box-shadow: inset 3px 0 0 #D4AF37;
+}
+
 /* ---------- Mobile ---------- */
 @media (max-width: 640px) {
   .block-container { padding: 1rem .8rem 2rem; }
