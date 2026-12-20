@@ -366,12 +366,16 @@ body {
 footer,
 [data-testid="stStatusWidget"],
 [data-testid="stDecoration"],
-._profileContainer_gzau3_53,
-._container_gzau3_1,
-.viewerBadge_container__r5tak,
-.viewerBadge_link__qRIco,
-a[href*="streamlit.io"] {
+[class*="viewerBadge"],
+[class*="profileContainer"],
+[class*="stAppDeployButton"],
+a[href*="streamlit.io"],
+img[alt="App Creator Avatar"] {
     display: none !important;
     visibility: hidden !important;
     opacity: 0 !important;
+    pointer-events: none !important;
+}
+.main .block-container {
+    padding-bottom: 80px !important;
 }
