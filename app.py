@@ -306,20 +306,33 @@ def tab_book():
         form = st.container(border=True)
     a, b = form.columns(2)
     a.text_input("Full name", key="b_name", max_chars=60)
-    a.selectbox("Service", list(SERVICES), key="b_service",
-                format_func=lambda x: f"{x} — {CUR}{SERVICES[x]['price']}")
+    a.selectbox(
+        "Service",
+        list(SERVICES),
+        key="b_service",
+        format_func=lambda x: f"{SERVICES[x]['icon']} {x} — {CUR}{SERVICES[x]['price']} ({SERVICES[x]['duration']} min)",
+    )
     d = a.date_input("Date", value=today, min_value=today,
                      max_value=today + timedelta(days=MAX_ADVANCE_DAYS), key="b_date")
     b.text_input("Mobile number (WhatsApp)", key="b_phone", max_chars=15, placeholder="98765 43210")
     slots = free_slots(d)
     if slots:
-        b.selectbox("Time slot", slots, index=None, placeholder="Choose a time", key=f"b_slot_{d}")
+        if hasattr(b, "pills"):
+            b.pills("Available time slots", slots, selection_mode="single", key=f"b_slot_{d}")
+        else:
+            b.selectbox("Time slot", slots, index=None, placeholder="Choose a time", key=f"b_slot_{d}")
     elif d.weekday() in CLOSED_DAYS:
         b.warning(f"We are closed on {DAYS[d.weekday()]}s. Please pick another date.")
     else:
         b.info("No slots left on this date. Please try another day.")
     b.text_input("Notes (optional)", key="b_notes", max_chars=120)
-    form.button("Confirm Booking ✅", type="primary", on_click=submit)
+    form.button(
+        "Confirm Booking ✅",
+        type="primary",
+        on_click=submit,
+        disabled=not bool(slots),
+        use_container_width=True,
+    )
 
 
 IMG_DIR = Path(__file__).resolve().parent / "images"
