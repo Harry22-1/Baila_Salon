@@ -379,3 +379,53 @@ img[alt="App Creator Avatar"] {
 .main .block-container {
     padding-bottom: 80px !important;
 }
+/* ================= MOBILE RESPONSIVE OVERRIDES (LESSON 1) ================= */
+@media (max-width: 640px) {
+  /* 1. Side padding kam karein taaki mobile screen par zyada jagah mile */
+  .stApp .block-container {
+    padding-left: 0.65rem !important;
+    padding-right: 0.65rem !important;
+    padding-top: 0.8rem !important;
+  }
+
+  /* 2. Tabs ko katne se bachane ke liye cleanly wrap karein */
+  .stApp [data-baseweb="tab-list"] {
+    flex-wrap: wrap !important;
+    gap: 0.35rem !important;
+  }
+  .stApp [data-baseweb="tab"] {
+    padding: 0.45rem 0.65rem !important;
+    font-size: 0.8rem !important;
+  }
+
+  /* 3. Booking card padding aur SERVICE label clipping fix */
+  .st-key-booking_card {
+    padding: 1.1rem 0.85rem !important;
+  }
+  .st-key-booking_card [data-testid="stWidgetLabel"],
+  .st-key-booking_card [data-testid="stWidgetLabel"] p {
+    line-height: 1.4 !important;
+    padding-top: 2px !important;
+    overflow: visible !important;
+  }
+
+  /* 4. CONFIRM BOOKING button wrapper ko full-width (100%) banayein */
+  .st-key-booking_card [data-testid="stElementContainer"]:has(button[kind="primary"]),
+  .st-key-booking_card [data-testid="stButton"],
+  .st-key-booking_card [data-testid="stFormSubmitButton"],
+  .st-key-booking_card button[kind="primary"],
+  .st-key-booking_card button[data-testid="stBaseButton-primary"] {
+    width: 100% !important;
+  }
+}
+/* ================= TOP BLACK HEADER BAR FIX ================= */
+header[data-testid="stHeader"],
+[data-testid="stToolbar"],
+[data-testid="stDecoration"] {
+  display: none !important;
+  height: 0 !important;
+}
+
+.stApp .block-container {
+  padding-top: 0.8rem !important;
+}
